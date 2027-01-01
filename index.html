@@ -67,6 +67,15 @@ h1 em{font-style:normal;color:var(--L)}
 .more{all:unset;cursor:pointer;display:block;margin-top:12px;font-size:13px;font-weight:800;color:var(--mute)}.more:hover{color:#fff}
 .alt.x{display:none}.card.open .alt.x{display:block}
 .lose{color:rgba(255,255,255,.78)!important;border-left:2px solid #ff8a80;padding-left:10px}
+/* free vs pay */
+#when{padding-top:10px;padding-bottom:10px}
+.wh{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wh>div{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 20px}
+.wh .ok{border-color:rgba(200,255,46,.35)}.wh .pay{border-color:rgba(255,90,77,.35)}
+.wh h3{font-family:AB;font-size:22px;margin:0 0 10px}.wh .ok h3{color:var(--L)}.wh .pay h3{color:#ff8a80}
+.wh ul{margin:0;padding-left:18px;line-height:1.6;color:rgba(255,255,255,.85)}
+.wh p{margin:12px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:820px){.wh{grid-template-columns:1fr}}
 /* receipt */
 .rwrap{position:relative;z-index:2;width:100%;max-width:460px;justify-self:end}
 .own{all:unset;display:block;margin:12px auto 0;text-align:center;cursor:pointer;color:var(--mute);font-weight:800;font-size:14px}.own:hover{color:#fff}
@@ -200,6 +209,10 @@ html,body{overflow-x:clip}
   <button class="own" id="own">Clear it and add your own →</button>
  </div>
 </div>
+<section id="when"><div class="wh">
+ <div class="ok"><h3>Free is enough for</h3><ul><li>Everyday questions, drafts and brainstorming</li><li>Learning, explanations and translation</li><li>Images, clips and voice for your own projects</li><li>Small scripts and simple code</li></ul></div>
+ <div class="pay"><h3>Pay when</h3><ul><li>You sell the result: client work, ads, monetized videos</li><li>You need files with no watermark or in high resolution</li><li>You hit the daily limit every day</li><li>You run big code projects or long agent tasks</li></ul><p>Many free plans forbid commercial use. Your switch plan marks each free version so you can see which ones.</p></div>
+</div></section>
 <section id="plan"><h2>Your free switch plan</h2><p class="lead">Free is not the same as paid. Every card says what you give up. Tap ▶ How to start for 3 steps and a video.</p><div class="cards" id="cards"></div>
  <div class="share"><button class="btn" id="dl">Download my receipt</button><a class="btn g" id="sh" target="_blank" rel="noopener">Share on X</a><button class="btn g" id="again">Start over</button></div></section>
 <section id="all"><h2 id="allh">All paid AI tools and their free versions</h2><p class="lead">Spin the wheel or search. Tap Add on anything you pay for. Tap ▶ next to any free version to see how to start, with a video. Save this page.</p>
