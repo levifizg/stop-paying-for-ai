@@ -223,4 +223,34 @@ window.PRESETS=[
  {n:'Student',ids:['gptplus','gram','quill','consensus','otter']},
  {n:'Marketer',ids:['gptplus','jasper','canva','zapier','opus','heygen']}
 ];
+
+// Domain of each paid tool, used to show the service's own site icon
+window.DOM={gpt:'chatgpt.com',claude:'claude.ai',gai:'gemini.google.com',pplx:'perplexity.ai',grok:'grok.com',m365:'microsoft.com',mistral:'mistral.ai',kimi:'kimi.com',gram:'grammarly.com',quill:'quillbot.com',wordtune:'wordtune.com',jasper:'jasper.ai',copyai:'copy.ai',writesonic:'writesonic.com',rytr:'rytr.me',sudo:'sudowrite.com',mj:'midjourney.com',ideo:'ideogram.ai',leonardo:'leonardo.ai',firefly:'firefly.adobe.com',krea:'krea.ai',recraft:'recraft.ai',photoroom:'photoroom.com',picsart:'picsart.com',pixelcut:'pixelcut.ai',topaz:'topazlabs.com',runway:'runwayml.com',kling:'klingai.com',pika:'pika.art',luma:'lumalabs.ai',hailuo:'hailuoai.video',vidu:'vidu.com',pixverse:'pixverse.ai',higgs:'higgsfield.ai',magichour:'magichour.ai',invideo:'invideo.io',heygen:'heygen.com',synth:'synthesia.io',did:'d-id.com',captions:'captions.ai',descript:'descript.com',opus:'opus.pro',submagic:'submagic.co',veed:'veed.io',kapwing:'kapwing.com',el:'elevenlabs.io',murf:'murf.ai',speechify:'speechify.com',suno:'suno.com',udio:'udio.com',mubert:'mubert.com',soundraw:'soundraw.io',otter:'otter.ai',fireflies:'fireflies.ai',fathom:'fathom.video',copilot:'github.com',cursor:'cursor.com',lovable:'lovable.dev',bolt:'bolt.new',replit:'replit.com',v0:'v0.app',base44:'base44.com',canva:'canva.com',gamma:'gamma.app',beautiful:'beautiful.ai',consensus:'consensus.app',elicit:'elicit.com',scispace:'scispace.com',duo:'duolingo.com',speak:'speak.com',elsa:'elsaspeak.com',manus:'manus.im',genspark:'genspark.ai',motion:'usemotion.com',zapier:'zapier.com',make:'make.com',semrush:'semrush.com'};
+window.domOf=function(id){let best='';for(const k in window.DOM){if(id.startsWith(k)&&k.length>best.length)best=k}return best?window.DOM[best]:''};
+// Free-plan commercial use, from each service's own terms, pricing and help pages, checked Dec 2026 to Jan 2027.
+// ok = commercial use allowed, okw = allowed but free exports are watermarked, no = not allowed on free,
+// wm = free exports are watermarked, own = fine for your own footage, q = terms are unclear or depend on the model
+window.LIC={
+ gptF:['ok','You own what it makes.'],claF:['ok','You own what it makes.'],gemF:['ok','Google does not claim ownership.'],gemImg:['ok','Google does not claim ownership.'],
+ leo:['ok','Allowed, but free images are public and Leonardo owns them.'],bing:['q','The terms do not say. Check before you sell anything.'],
+ kreaF:['no','The commercial license starts on Basic.'],recraftF:['no','Free images are public and owned by Recraft.'],
+ fireflyF:['ok','Allowed for Firefly features not marked beta.'],comfy:['q','Flux dev is non-commercial. Flux schnell is fine for business.'],
+ kling:['no','Free videos are watermarked and for personal use only.'],flow:['q','Google does not publish a clear rule for free credits.'],
+ runwayF:['okw','Allowed, but free videos carry a Runway watermark.'],pixv:['no','The terms limit free output to non-commercial use.'],
+ magic:['no','Free accounts are personal use only.'],higgsF:['okw','Allowed, but free generations can carry a watermark.'],
+ viduF:['no','Commercial use starts on paid plans.'],hailuoF:['no','Free videos are watermarked and personal use only.'],
+ heyF:['no','Free videos are watermarked and meant for testing.'],synF:['no','Watermarked and no downloads on free.'],colF:['no','Free videos are watermarked, no commercial license.'],
+ capF:['own','Basic edits export free with no watermark.'],capcut:['own','Only templates and sounds marked Commercial can be used commercially.'],
+ davinci:['ok','Full editor, free for any use.'],clipchamp:['own','1080p exports with no watermark.'],
+ descF:['wm','Free exports are 720p with a watermark.'],veedF:['wm','Free exports carry a VEED watermark.'],kapF:['wm','Free exports carry a Kapwing watermark.'],
+ opusF:['no','Free clips are watermarked and non-commercial.'],subF:['wm','Free exports carry a Submagic watermark.'],
+ prF:['no','Free accounts are personal use only.'],pxcF:['q','Sources disagree on commercial use of free exports.'],
+ picsF:['ok','AI output is allowed commercially. Check the license of stock assets.'],canvaF:['ok','Free elements are fine in your own original designs.'],
+ gimp:['ok','Free software. What you make is yours.'],upscayl:['ok','Runs on your computer. What you upscale stays yours.'],
+ elF:['no','No commercial license, and you must credit ElevenLabs.'],piper:['q','Each voice has its own license. Check the voice you use.'],
+ murfF:['no','No commercial rights on free.'],spfF:['no','No commercial rights or MP3 downloads on free.'],
+ sunoF:['no','Free songs are personal use only.'],udioF:['no','Songs stay inside Udio, no downloads.'],
+ mubF:['no','Free tracks are non-commercial and need credit.'],aivaF:['no','Non-commercial, AIVA keeps the copyright.'],
+ gammaF:['wm','Free decks carry a Made with Gamma badge.']
+};
 })();

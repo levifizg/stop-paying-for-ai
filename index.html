@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Your AI bill · the free version of every AI subscription</title>
-<meta name="claude:search" content="A dark, lime-accented calculator page where you add the AI subscriptions you pay for and watch a glowing bill total your yearly cost. One button replaces every tool with a free version and the bill drops to $0. Includes a switch plan with free alternatives and a spinning category wheel over a searchable catalog of paid AI tools, with a how-to-start popup and video tutorial for each free tool.">
+<meta name="claude:search" content="A dark, lime-accented Stop Paying for AI page: a two-column hero with the headline on the left and a glowing bill on the right that prints a sample creator stack on load. You add the AI subscriptions you pay for and watch a glowing bill total your yearly cost. One button replaces every tool with a free version and the bill drops to $0, with savings per month, year and five years. Quick-add chips show each service's site icon, and switch-plan cards mark whether each free version allows commercial use. Includes a switch plan with free alternatives and a spinning category wheel over a searchable catalog of paid AI tools, with a how-to-start popup and video tutorial for each free tool.">
 <meta name="description" content="Add the AI tools you pay for. See your yearly AI bill, then replace every one with a free version.">
 <meta property="og:title" content="You're paying for AI you could get free.">
 <meta property="og:description" content="Add what you pay for. Watch your AI bill drop to $0.">
@@ -23,16 +23,18 @@ header{display:flex;justify-content:space-between;align-items:center;padding:16p
 nav{display:flex;gap:8px;align-items:center}
 .pill{font-size:13px;font-weight:800;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.06);padding:8px 13px;border-radius:9px}
 /* hero */
-.hero{position:relative;max-width:1280px;margin:0 auto;padding:10px 22px 0;min-height:0;overflow:visible;padding-bottom:10px;display:flex;flex-direction:column;align-items:center}
+.hero{position:relative;max-width:1180px;margin:0 auto;padding:34px 22px 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .flank{position:absolute;z-index:2;top:10px;font-family:AB;line-height:.85;letter-spacing:-2px;font-size:clamp(44px,6.6vw,98px);pointer-events:none}
 .flank small{display:block;font-family:IN;font-weight:800;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
 .flank.l{left:22px;background:linear-gradient(180deg,#fff 0%,#ffd0cc 40%,var(--R) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .flank.r{right:22px;text-align:right;background:linear-gradient(180deg,#fff 0%,#ecffb3 40%,var(--L2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .flank.l small{-webkit-text-fill-color:#ff8a80}.flank.r small{-webkit-text-fill-color:var(--L)}
-.mid{position:relative;z-index:3;width:min(500px,100%);text-align:center;margin-top:16px}
-h1{font-family:AB;font-size:clamp(34px,3.6vw,52px);line-height:1;margin:0;letter-spacing:-1px}
+.mid{position:relative;z-index:3;text-align:left}
+.ask{font-family:AB;font-size:20px;margin:0 0 10px;letter-spacing:-.3px}
+h1{font-family:AB;font-size:clamp(46px,6.4vw,92px);line-height:.98;margin:0;letter-spacing:-1.5px}
 h1 em{font-style:normal;color:var(--L)}
-.sub{color:var(--mute);font-size:16px;line-height:1.45;margin:12px auto 18px;max-width:470px}
+.sub b{color:#fff;font-weight:800}
+.sub{color:var(--mute);font-size:19px;line-height:1.45;margin:16px 0 28px;max-width:520px}
 .search{position:relative}
 .search input{width:100%;font:800 17px IN;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.22);border-radius:14px;padding:16px 18px 16px 48px;outline:none}
 .search input:focus{border-color:var(--L);background:rgba(200,255,46,.06)}
@@ -43,11 +45,32 @@ h1 em{font-style:normal;color:var(--L)}
 .sugg button span{color:var(--mute);font-weight:500;font-size:13px}
 .sugg button:hover,.sugg button.hi{background:rgba(200,255,46,.12)}
 .sugg .none{padding:12px 16px;color:var(--mute);font-size:14px}
-.presets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute);align-items:center}
+.presets{display:flex;gap:6px;justify-content:flex-start;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mute);align-items:center}
 .presets button{all:unset;cursor:pointer;font-weight:800;color:#fff;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
 .presets button:hover{border-color:var(--L)}
+/* icons and quick add */
+.ic{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-right:8px;background:#fff;object-fit:contain;flex:none}
+.ic.lt{display:inline-grid;place-items:center;background:rgba(255,255,255,.12);color:#fff;font:800 10px IN}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.quick button{all:unset;cursor:pointer;display:inline-flex;align-items:center;font-weight:800;font-size:13px;padding:7px 11px 7px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.quick button .ic{margin-right:7px}
+.quick button:hover{border-color:var(--L)}.quick button.on{border-color:var(--L);background:rgba(200,255,46,.12)}
+.qlab{font-size:13px;color:var(--mute);margin-top:16px}
+.sav{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(200,255,46,.08);border:1px solid rgba(200,255,46,.3)}
+.receipt.free .sav{display:block}
+.sav b{display:block;font-size:11px;letter-spacing:2px;color:var(--L);margin-bottom:6px}
+.sav div{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.sav span{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.lic{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;margin-top:6px;padding:3px 8px;border-radius:6px}
+.lic.ok{color:#8dffa8;background:rgba(80,255,130,.1)}.lic.okw{color:#d8ff7a;background:rgba(200,255,46,.1)}
+.lic.no{color:#ff8a80;background:rgba(255,90,77,.12)}.lic.wm,.lic.own{color:#ffcf6b;background:rgba(255,207,107,.1)}.lic.q{color:rgba(255,255,255,.7);background:rgba(255,255,255,.08)}
+.more{all:unset;cursor:pointer;display:block;margin-top:12px;font-size:13px;font-weight:800;color:var(--mute)}.more:hover{color:#fff}
+.alt.x{display:none}.card.open .alt.x{display:block}
+.lose{color:rgba(255,255,255,.78)!important;border-left:2px solid #ff8a80;padding-left:10px}
 /* receipt */
-.rwrap{position:relative;z-index:2;margin-top:26px;width:min(440px,100%)}
+.rwrap{position:relative;z-index:2;width:100%;max-width:460px;justify-self:end}
+.own{all:unset;display:block;margin:12px auto 0;text-align:center;cursor:pointer;color:var(--mute);font-weight:800;font-size:14px}.own:hover{color:#fff}
+.rt s{font-family:IN;font-weight:800;font-size:17px;color:#ff8a80;margin-right:10px;letter-spacing:0;display:none}.receipt.free .rt s{display:inline}
 .receipt{position:relative;background:linear-gradient(180deg,rgba(22,26,20,.92),rgba(10,12,14,.92));border:1px solid rgba(200,255,46,.28);border-radius:20px;padding:18px 20px 18px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 60px rgba(200,255,46,.08),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(10px);overflow:hidden}
 .receipt:before{content:"";position:absolute;left:12%;right:12%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#eaffb0,transparent)}
 .rh{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
@@ -56,6 +79,7 @@ h1 em{font-style:normal;color:var(--L)}
 .rl{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);animation:print .35s ease-out}
 @keyframes print{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .rl .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;font-size:15px}
+.rl .nm .fr{margin-left:26px}
 .rl .nm .fr{display:block;color:var(--L);font-weight:800;font-size:12px;height:0;overflow:hidden;transition:height .25s}
 .rl.gone .nm>.pn{color:var(--mute)}
 .rl.gone .nm .fr{height:17px;margin-top:2px}
@@ -64,14 +88,14 @@ h1 em{font-style:normal;color:var(--L)}
 .rl .x{all:unset;cursor:pointer;color:rgba(255,255,255,.35);font-size:18px;padding:0 2px}
 .empty{color:var(--mute);text-align:center;padding:22px 0;font-size:14px}
 .rt{margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;letter-spacing:2px;color:var(--mute)}
-.rt span:last-child{font-family:AB;font-size:34px;letter-spacing:-1px;color:#fff;transition:color .3s}
-.receipt.free .rt span:last-child{color:var(--L);text-shadow:0 0 30px rgba(200,255,46,.6)}
+.rt>span:last-child{font-family:AB;font-size:34px;letter-spacing:-1px;color:#fff;transition:color .3s}
+.receipt.free .rt>span:last-child{color:var(--L);text-shadow:0 0 30px rgba(200,255,46,.6)}
 .receipt.free{border-color:rgba(200,255,46,.7);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 90px rgba(200,255,46,.25)}
 .stamp{display:none}
 .go{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;margin-top:14px;background:var(--L);color:#0b0d05;font-weight:800;font-size:17px;padding:16px;border-radius:14px;box-shadow:0 0 40px rgba(200,255,46,.35)}
 .go[disabled]{opacity:.3;pointer-events:none;box-shadow:none}
-.arc{position:absolute;left:50%;top:430px;bottom:auto;transform:translateX(-50%);width:230%;max-width:3200px;aspect-ratio:4/1;border-radius:50% 50% 0 0/100% 100% 0 0;border-top:2px solid rgba(234,255,176,.9);box-shadow:0 -10px 60px rgba(200,255,46,.35),inset 0 30px 80px rgba(200,255,46,.12);background:radial-gradient(ellipse at 50% 0%,#141b07 0%,#07090a 45%,var(--bg) 70%);z-index:0;pointer-events:none}
-.stats{display:flex;gap:34px;justify-content:center;margin:30px 0 0;position:relative;z-index:2;text-align:center}
+.arc{position:absolute;left:50%;top:calc(100% - 30px);bottom:auto;-webkit-mask-image:linear-gradient(#000 35%,transparent 90%);mask-image:linear-gradient(#000 35%,transparent 90%);transform:translateX(-50%);width:230%;max-width:3200px;aspect-ratio:4/1;border-radius:50% 50% 0 0/100% 100% 0 0;border-top:2px solid rgba(234,255,176,.9);box-shadow:0 -10px 60px rgba(200,255,46,.35),inset 0 30px 80px rgba(200,255,46,.12);background:radial-gradient(ellipse at 50% 0%,#141b07 0%,#07090a 45%,var(--bg) 70%);z-index:0;pointer-events:none}
+.stats{display:flex;gap:34px;justify-content:flex-start;margin:30px 0 0;position:relative;z-index:2;text-align:left;padding-top:22px;border-top:1px solid var(--line)}
 .stats div{font-size:12px;color:var(--mute)}.stats b{display:block;font-size:26px;color:#fff;font-weight:800}.stats b.l{color:var(--L)}
 /* plan */
 section{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:40px 22px}
@@ -138,14 +162,11 @@ svg#dial text{font-family:IN}
 footer{max-width:1080px;margin:0 auto;padding:30px 22px 60px;color:var(--mute);font-size:13px;line-height:1.6;border-top:1px solid var(--line)}
 html,body{overflow-x:clip}
 @media(max-width:820px){
- .arc{top:480px;bottom:auto;width:420%}
+ .arc{top:calc(100% - 20px);width:420%}
  header{padding:12px 14px}.brand{font-size:13px}
- .hero{padding:0 14px;min-height:auto}
- .flank{position:static;font-size:clamp(44px,14vw,70px);width:50%}
- .flanks{display:flex;width:100%;justify-content:space-between;margin-top:6px}
- .flank.l{padding-left:0}.flank.r{padding-right:0}
- .flank small{font-size:10px;margin-bottom:6px}
- .mid{margin-top:18px}
+ .hero{grid-template-columns:1fr;gap:26px;padding:18px 14px 30px}
+ .rwrap{justify-self:stretch;max-width:none}
+ h1{font-size:clamp(34px,10vw,48px)}
  .sub{font-size:15px}
  .stats{gap:16px;flex-wrap:wrap}.stats b{font-size:20px}
  .row{grid-template-columns:1fr auto;gap:6px}.row .f{grid-column:1/-1}.row .p{text-align:right}
@@ -160,22 +181,24 @@ html,body{overflow-x:clip}
 <header><div class="brand">YOUR AI <b>BILL</b></div><nav><a class="pill" href="#all">All tools</a><a class="pill" href="https://x.com/levifizg" target="_blank" rel="noopener">@levifizg</a></nav></header>
 <div class="hero">
  <div class="arc"></div>
- <div class="flanks"><div class="flank l"><small>You pay a year</small><span id="pay">$0</span></div><div class="flank r"><small>Free versions</small>$0</div></div>
  <div class="mid">
-  <h1>What AI do you <em>pay</em> for?</h1>
-  <p class="sub">Add every AI subscription you pay for. See your yearly bill. Then replace every one with a free version.</p>
+  <h1>Stop Paying<br>for <em>AI.</em></h1>
+  <p class="sub"><b id="sN">104</b> paid AI tools. <b id="sA">262</b> free alternatives. See how much you could save in 10 seconds.</p>
+  <p class="ask">What AI do you pay for?</p>
   <div class="search"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M20 20l-4-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
    <input id="q" placeholder="ChatGPT, Midjourney, Canva..." autocomplete="off"><div class="sugg" id="sg"></div></div>
+  <div class="qlab">Tap what you pay for:</div><div class="quick" id="quick"></div>
   <div class="presets">Or try a stack: <span id="pre"></span></div>
  </div>
  <div class="rwrap">
-  <div class="receipt"><div class="rh"><b>YOUR AI BILL</b><span>per year · USD</span></div>
+  <div class="receipt"><div class="rh"><b id="rhl">YOUR AI BILL</b><span>per year · USD</span></div>
    <div id="lines"><div class="empty">Your subscriptions print here</div></div>
-   <div class="rt"><span id="rtl">TOTAL</span><span id="tot">$0</span></div>
+   <div class="rt"><span id="rtl">TOTAL</span><span><s id="was"></s><span id="tot">$0</span></span></div>
+   <div class="sav" id="sav"></div>
    <div class="stamp" id="stamp">FREE</div></div>
   <button class="go" id="go" disabled>Replace everything with free</button>
+  <button class="own" id="own">Clear it and add your own →</button>
  </div>
- <div class="stats"><div>paid AI tools<b id="sN">0</b></div><div>free swaps<b id="sA">0</b></div><div>if you paid for all<b id="sT">$0</b></div><div>you keep<b class="l" id="sK">$0</b></div></div>
 </div>
 <section id="plan"><h2>Your free switch plan</h2><p class="lead">Free is not the same as paid. Every card says what you give up. Tap ▶ How to start for 3 steps and a video.</p><div class="cards" id="cards"></div>
  <div class="share"><button class="btn" id="dl">Download my receipt</button><a class="btn g" id="sh" target="_blank" rel="noopener">Share on X</a><button class="btn g" id="again">Start over</button></div></section>
@@ -185,7 +208,7 @@ html,body{overflow-x:clip}
  <div class="cathead" id="cathead"><h3 id="ch"></h3><span id="cm"></span></div>
  <div id="cat"></div></section>
 <div id="mo" role="dialog" aria-modal="true"><div class="pn"><div class="top"><div><h3 id="moh"></h3></div><button class="x" id="mox" aria-label="Close">×</button></div><div class="lim" id="mol"></div><ol id="mos"></ol><div class="vid" id="mov"></div><div class="meta"><span id="moc"></span><a id="moy" target="_blank" rel="noopener">Open on YouTube</a></div><a class="go2" id="mog" target="_blank" rel="noopener"></a></div></div>
-<footer>Prices are US list prices on monthly billing, as reported on pricing pages and price trackers between October and December 2026. Yearly billing is cheaper for many tools. Free plans change often, so check the limits before you cancel anything.<br><b style="color:#9fe0ff">FREE PLAN</b> = free tier of a service · <b style="color:var(--L)">FREE CREDITS</b> = credits that refill · <b style="color:#ffcf6b">OPEN SOURCE</b> = runs on your own computer.<br>Made by <a href="https://x.com/levifizg" target="_blank" rel="noopener">@levifizg</a>.</footer>
+<footer>Prices are US list prices on monthly billing, as reported on pricing pages and price trackers between October and December 2026. Yearly billing is cheaper for many tools. Free plans change often, so check the limits before you cancel anything.<br>Commercial-use labels come from each service's own terms, pricing and help pages, checked in December 2026 and January 2027. Terms change, so read them before you use anything for paid work. Site icons are loaded from each service's own website.<br><b style="color:#9fe0ff">FREE PLAN</b> = free tier of a service · <b style="color:var(--L)">FREE CREDITS</b> = credits that refill · <b style="color:#ffcf6b">OPEN SOURCE</b> = runs on your own computer.<br>Made by <a href="https://x.com/levifizg" target="_blank" rel="noopener">@levifizg</a>.</footer>
 </div>
 <script src="data.js"></script>
 <script src="howto.js"></script>
@@ -193,35 +216,42 @@ html,body{overflow-x:clip}
 const T=TOOLS,by=Object.fromEntries(T.map(t=>[t.id,t])),$=id=>document.getElementById(id);
 const fmt=v=>'$'+Math.round(v).toLocaleString('en-US'),yr=t=>t.m*12;
 const TAG={F:'Free plan',C:'Free credits',O:'Open source'};
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const ico=(d,n)=>d?`<img class="ic" loading="lazy" alt="" src="https://www.google.com/s2/favicons?domain=${d}&sz=64" onerror="this.outerHTML='<span class=&quot;ic lt&quot;>${(n||'?')[0]}</span>'">`:`<span class="ic lt">${(n||'?')[0]}</span>`;
+const icoT=t=>ico(domOf(t.id),t.n),icoA=a=>ico(hostOf(a[2]),a[0]);
+const LT={ok:'✓ Commercial use OK',okw:'✓ Commercial OK, watermark',no:'✕ No commercial use',wm:'Watermark on free',own:'✓ Fine for your own footage',q:'? Check the terms'};
+const licH=k=>{const l=LIC[k];return l?`<div class="lic ${l[0]}" title="${l[1]}">${LT[l[0]]}</div><div class="ag" style="font-size:12px;color:var(--mute);margin-top:3px">${l[1]}</div>`:''};
+let label='YOUR AI BILL';
 let bill=[],replaced=false;
-$('sN').textContent=T.length;$('sA').textContent=T.reduce((s,t)=>s+t.a.length,0);$('sT').textContent=fmt(T.reduce((s,t)=>s+yr(t),0));
-$('allh').textContent=`All ${T.length} paid AI tools and their free versions`;
+$('sN').textContent=T.length;$('sA').textContent=T.reduce((s,t)=>s+t.a.length,0);
+$('allh').textContent=`${T.length} paid AI tools → free versions`;
 /* stars */
 const sc=$('stars'),sx=sc.getContext('2d');let S=[];
 function rs(){sc.width=innerWidth*devicePixelRatio;sc.height=innerHeight*devicePixelRatio;S=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.2+.2,t:Math.random()*6}))}
 rs();addEventListener('resize',rs);
 (function loop(t){sx.clearRect(0,0,sc.width,sc.height);for(const s of S){sx.fillStyle=`rgba(255,255,255,${.3+.3*Math.sin(t/900+s.t)})`;sx.beginPath();sx.arc(s.x*sc.width,s.y*sc.height,s.r*devicePixelRatio,0,7);sx.fill()}requestAnimationFrame(loop)})(0);
 /* counter */
-let shown=0,anim;function count(to,ms=600){const from=shown,t0=performance.now();cancelAnimationFrame(anim);const st=n=>{const k=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-k,3),v=from+(to-from)*e;$('pay').textContent=fmt(v);$('tot').textContent=fmt(v);if(k<1)anim=requestAnimationFrame(st);else shown=to};anim=requestAnimationFrame(st)}
+let shown=0,anim;function count(to,ms=600){const from=shown,t0=performance.now();cancelAnimationFrame(anim);const st=n=>{const k=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-k,3),v=from+(to-from)*e;$('tot').textContent=fmt(v);if(k<1)anim=requestAnimationFrame(st);else shown=to};anim=requestAnimationFrame(st)}
 const total=()=>bill.reduce((s,id)=>s+yr(by[id]),0);
 /* bill */
-function add(id){if(bill.includes(id))return;if(replaced)reset(true);bill.push(id);drawBill(id);count(total());syncAdd()}
+let loading=false;function add(id){if(bill.includes(id))return;if(replaced)reset(true);if(!loading)label='YOUR AI BILL';bill.push(id);drawBill(id);count(total());syncAdd()}
 function remove(id){bill=bill.filter(x=>x!==id);drawBill();count(total());syncAdd()}
 function drawBill(newId){const L=$('lines');if(!bill.length){L.innerHTML='<div class="empty">Your subscriptions print here</div>'}else{
- L.innerHTML=bill.map(id=>{const t=by[id];return `<div class="rl" data-id="${id}" style="${id===newId?'':'animation:none'}"><div class="nm"><span class="pn">${t.n}</span><span class="fr">→ ${t.a[0][0]}</span></div><span class="pr">${fmt(yr(t))}</span><button class="x" aria-label="Remove">×</button></div>`}).join('');
+ L.innerHTML=bill.map(id=>{const t=by[id];return `<div class="rl" data-id="${id}" style="${id===newId?'':'animation:none'}"><div class="nm">${icoT(t)}<span class="pn">${t.n}</span><span class="fr">→ ${t.a[0][0]}</span></div><span class="pr">${fmt(yr(t))}</span><button class="x" aria-label="Remove">×</button></div>`}).join('');
  L.querySelectorAll('.x').forEach(b=>b.onclick=()=>remove(b.parentNode.dataset.id))}
- $('go').disabled=!bill.length;$('rtl').textContent='TOTAL';$('stamp').classList.remove('on');document.querySelector('.receipt').classList.remove('free');$('sK').textContent='$0'}
+ $('go').disabled=!bill.length;$('rtl').textContent='TOTAL';$('rhl').textContent=label;syncQuick();$('stamp').classList.remove('on');document.querySelector('.receipt').classList.remove('free')}
 function reset(keep){replaced=false;if(!keep){bill=[]}$('plan').classList.remove('on');drawBill();count(total())}
 /* replace animation */
 $('go').onclick=async()=>{if(!bill.length)return;replaced=true;$('go').disabled=true;const rows=[...$('lines').querySelectorAll('.rl')];let left=total();const kept=left;
  for(const r of rows){await new Promise(z=>setTimeout(z,260));r.classList.add('gone');left-=yr(by[r.dataset.id]);r.querySelector('.pr').innerHTML='<s style="color:#ff8a80;font-weight:500;font-size:12px;margin-right:6px">'+fmt(yr(by[r.dataset.id]))+'</s>$0';count(left,240)}
- await new Promise(z=>setTimeout(z,320));$('rtl').textContent='YOU PAY NOW';document.querySelector('.receipt').classList.add('free');$('sK').textContent=fmt(kept);
+ await new Promise(z=>setTimeout(z,320));$('rtl').textContent='WITH FREE VERSIONS';document.querySelector('.receipt').classList.add('free');$('was').textContent=fmt(kept);$('sav').innerHTML=`<b>POTENTIAL SAVINGS</b><div><p style="margin:0">${fmt(kept/12)}<span>a month</span></p><p style="margin:0">${fmt(kept)}<span>a year</span></p><p style="margin:0">${fmt(kept*5)}<span>in 5 years</span></p></div>`;
  drawPlan(kept);$('plan').classList.add('on');setTimeout(()=>$('plan').scrollIntoView({behavior:'smooth'}),700)};
-function drawPlan(kept){$('cards').innerHTML=bill.map(id=>{const t=by[id];return `<div class="card"><div class="top"><span>${t.n}</span><s>${fmt(yr(t))}/yr</s></div>${t.a.map(a=>`<div class="alt"><div class="an"><a href="${a[2]}" target="_blank" rel="noopener">${a[0]}</a><span class="tag ${a[1]}">${TAG[a[1]]}</span>${HOWTO[a[4]]&&HOWTO[a[4]].e?'<span class="easy">Easiest start</span>':''}<span style="color:var(--L)">$0</span><button class="how" data-how="${a[4]}">▶ How to start</button></div><div class="ag">${a[3]}</div></div>`).join('')}<div class="lose">You give up: ${t.l}</div></div>`}).join('');
- $('sh').href='https://x.com/intent/post?text='+encodeURIComponent(`My AI bill was ${fmt(kept)} a year. Every one of them has a free version.\n\nCheck yours:`)+'&url='+encodeURIComponent(location.href.split('#')[0])}
+function drawPlan(kept){$('cards').innerHTML=bill.map(id=>{const t=by[id];return `<div class="card"><div class="top"><span>${icoT(t)}${t.n}</span><s>${fmt(yr(t))}/yr</s></div>${t.a.map((a,i)=>`<div class="alt${i?' x':''}">${i?'':'<div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--mute);margin-bottom:6px">SWITCH TO</div>'}<div class="an">${icoA(a)}<a href="${a[2]}" target="_blank" rel="noopener">${a[0]}</a><span class="tag ${a[1]}">${TAG[a[1]]}</span></div><div class="ag">${a[3]}</div>${licH(a[4])}<button class="how" style="margin-top:8px" data-how="${a[4]}">▶ How to start</button></div>`).join('')}${t.a.length>1?`<button class="more" data-more>Show ${t.a.length-1} more alternative${t.a.length>2?'s':''} ↓</button>`:''}<div class="lose" style="margin-top:12px">You give up: ${t.l}</div></div>`}).join('');
+ $('cards').querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const c=b.closest('.card');c.classList.toggle('open');const n=c.querySelectorAll('.alt.x').length;b.textContent=c.classList.contains('open')?'Show less ↑':`Show ${n} more alternative${n>1?'s':''} ↓`});
+ $('sh').href='https://x.com/intent/post?text='+encodeURIComponent(`I could save ${fmt(kept)}/year on AI.\n${bill.length} subscription${bill.length>1?'s':''}. ${bill.length} free alternative${bill.length>1?'s':''}.\n\nHow much are you paying?`)+'&url='+encodeURIComponent(location.href.split('#')[0])}
 
 const ALT={};T.forEach(t=>t.a.forEach(a=>ALT[a[4]]=a));
-function openHow(k){const a=ALT[k],h=HOWTO[k];if(!a||!h)return;$('moh').textContent=a[0];$('mol').textContent='Free: '+a[3];
+function openHow(k){const a=ALT[k],h=HOWTO[k];if(!a||!h)return;$('moh').textContent=a[0];$('mol').innerHTML='Free: '+a[3]+(LIC[k]?`<div class="lic ${LIC[k][0]}" style="margin-left:0;display:flex;width:max-content;margin-top:8px">${LT[LIC[k][0]]}</div><div style="color:var(--mute);font-weight:500;font-size:13px;margin-top:4px">${LIC[k][1]}</div>`:'');
  $('mos').innerHTML=h.s.map(x=>`<li>${x}</li>`).join('')+`<li>That’s it. Watch the video below for the full walkthrough.</li>`;
  $('mov').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${h.v[0]}?rel=0" title="${a[0]} tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
  $('moc').textContent=`Tutorial by ${h.v[1]} · ${h.v[2]}`;$('moy').href='https://www.youtube.com/watch?v='+h.v[0];$('mog').href=a[2];$('mog').textContent=`Go to ${a[0]} →`;$('mo').classList.add('on')}
@@ -242,7 +272,14 @@ q.onkeydown=e=>{if(!res.length)return;if(e.key==='ArrowDown'){hi=Math.min(res.le
  sg.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('hi',i===hi))};
 /* presets */
 $('pre').innerHTML=PRESETS.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join(' ');
-$('pre').querySelectorAll('button').forEach(b=>b.onclick=async()=>{reset();for(const id of PRESETS[b.dataset.i].ids){add(id);await new Promise(z=>setTimeout(z,140))}});
+async function loadPre(i){reset();label='EXAMPLE · '+PRESETS[i].n.toUpperCase()+' STACK';$('rhl').textContent=label;loading=true;for(const id of PRESETS[i].ids){add(id);await new Promise(z=>setTimeout(z,140))}loading=false}
+const QUICK=['gptplus','claudepro','gaipro','mjb','runway','klings','el22','suno','canva','cursor','pplx','grok','capcut_'].filter(id=>by[id]);
+$('quick').innerHTML=QUICK.map(id=>`<button data-q="${id}">${icoT(by[id])}${by[id].n.replace(/ (Plus|Pro|Basic|Standard|Creator|Premium)$/,'')}</button>`).join('');
+$('quick').querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=b.dataset.q;bill.includes(id)?remove(id):add(id)});
+function syncQuick(){document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('on',bill.includes(b.dataset.q)))}
+$('pre').querySelectorAll('button').forEach(b=>b.onclick=()=>loadPre(b.dataset.i));
+$('own').onclick=()=>{label='YOUR AI BILL';reset();q.focus()};
+setTimeout(()=>loadPre(0),450);
 /* catalog */
 const NS='http://www.w3.org/2000/svg',svg=$('dial'),CX=720,R=1150,CY=1290,TOP=CY-R,STEP=12;let active=0,rot=0,rotT=0;
 svg.innerHTML=`<defs><radialGradient id="glow" cx="50%" cy="0%" r="60%"><stop offset="0" stop-color="#c8ff2e" stop-opacity=".5"/><stop offset=".35" stop-color="#c8ff2e" stop-opacity=".1"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/></radialGradient>
@@ -275,7 +312,7 @@ svg.addEventListener('pointermove',e=>{if(dx0===null)return;const dx=e.clientX-d
 svg.addEventListener('pointerup',()=>{if(dx0===null)return;dx0=null;if(moved){const k=Math.round(rotT/STEP);const n=CATS.length;active=((k%n)+n)%n;rotT=k*STEP;drawCat()}});
 svg.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&Math.abs(e.deltaX)>10){e.preventDefault();if(!wl){wl=true;setActive(active+(e.deltaX>0?1:-1));setTimeout(()=>wl=false,350)}}},{passive:false});let wl=false;
 $('prev').onclick=()=>setActive(active-1);$('next').onclick=()=>setActive(active+1);
-const rowHTML=t=>`<div class="row"><b>${t.n}</b><span class="p">${fmt(yr(t))}/yr</span><span class="f">${t.a.map(a=>`<a href="${a[2]}" target="_blank" rel="noopener">${a[0]}</a><button class="hw" data-how="${a[4]}" aria-label="How to start with ${a[0]}">▶</button>`).join(' <span>·</span> ')}</span><button class="add${bill.includes(t.id)?' on':''}" data-id="${t.id}">${bill.includes(t.id)?'On my bill':'+ Add'}</button></div>`;
+const rowHTML=t=>`<div class="row"><b>${icoT(t)}${t.n}</b><span class="p">${fmt(yr(t))}/yr</span><span class="f">${t.a.map(a=>`<a href="${a[2]}" target="_blank" rel="noopener">${a[0]}</a><button class="hw" data-how="${a[4]}" aria-label="How to start with ${a[0]}">▶</button>`).join(' <span>·</span> ')}</span><button class="add${bill.includes(t.id)?' on':''}" data-id="${t.id}">${bill.includes(t.id)?'On my bill':'+ Add'}</button></div>`;
 function drawCat(){const f=norm($('cq').value);
  if(f){$('dialbox').classList.add('dim');const items=T.filter(t=>norm(t.n+t.c+t.a.map(a=>a[0]).join('')).includes(f));$('ch').textContent=items.length?`${items.length} result${items.length>1?'s':''}`:'Nothing found';$('cm').textContent='';
   $('cat').innerHTML=items.length?`<div class="rows">${items.map(rowHTML).join('')}</div>`:''}
@@ -288,7 +325,7 @@ $('cq').oninput=drawCat;drawCat();
 $('dl').onclick=async()=>{await document.fonts.ready;const kept=total();const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  x.fillStyle='#05060a';x.fillRect(0,0,W,H);for(let i=0;i<200;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.5})`;x.fillRect(Math.random()*W,Math.random()*H,1.6,1.6)}
  const gl=x.createRadialGradient(W/2,H+250,100,W/2,H+250,700);gl.addColorStop(0,'rgba(200,255,46,.35)');gl.addColorStop(1,'rgba(200,255,46,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
- const px=110,pw=W-220,lh=58,rows=bill.slice(0,11),ph=170+rows.length*lh+(bill.length>11?lh:0)+200,py=Math.max(80,(H-ph)/2-50);
+ const px=110,pw=W-220,lh=58,rows=bill.slice(0,8),ph=170+rows.length*lh+(bill.length>8?lh:0)+200,py=Math.max(190,(H-ph)/2+10);
  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
  x.save();x.shadowColor='rgba(200,255,46,.35)';x.shadowBlur=80;rr(px,py,pw,ph,36);const cg=x.createLinearGradient(0,py,0,py+ph);cg.addColorStop(0,'#161a14');cg.addColorStop(1,'#0a0c0e');x.fillStyle=cg;x.fill();x.restore();
  rr(px,py,pw,ph,36);x.strokeStyle='rgba(200,255,46,.75)';x.lineWidth=2.5;x.stroke();
@@ -296,10 +333,11 @@ $('dl').onclick=async()=>{await document.fonts.ready;const kept=total();const W=
  const hl=y=>{x.fillStyle='rgba(255,255,255,.1)';x.fillRect(px+44,y,pw-88,2)};hl(py+92);
  let y=py+150;rows.forEach(id=>{const t=by[id];x.textAlign='left';x.font='800 32px IN';x.fillStyle='rgba(255,255,255,.55)';x.fillText(t.n,px+44,y);x.textAlign='right';x.font='800 32px IN';x.fillStyle='#c8ff2e';x.fillText('$0',px+pw-44,y);
   const pv=fmt(yr(t));x.font='500 24px IN';x.fillStyle='#ff8a80';const w0=x.measureText('$0   ').width+ (x.font='800 32px IN',x.measureText('$0').width);x.font='500 24px IN';x.fillText(pv,px+pw-44-70,y-2);const pw2=x.measureText(pv).width;x.strokeStyle='#ff8a80';x.lineWidth=2.5;x.beginPath();x.moveTo(px+pw-44-70-pw2,y-10);x.lineTo(px+pw-44-70,y-10);x.stroke();y+=lh});
- if(bill.length>11){x.textAlign='left';x.font='500 26px IN';x.fillStyle='rgba(255,255,255,.5)';x.fillText('+ '+(bill.length-11)+' more',px+44,y);y+=lh}
- hl(y-24);y+=40;x.textAlign='left';x.font='800 26px IN';x.fillStyle='rgba(255,255,255,.55)';x.fillText('I WAS PAYING',px+44,y);x.textAlign='right';x.font='64px AB';x.fillStyle='#ff5a4d';x.fillText(fmt(kept),px+pw-44,y+14);
- y+=92;x.textAlign='left';x.font='800 26px IN';x.fillStyle='rgba(255,255,255,.55)';x.fillText('NOW',px+44,y);x.textAlign='right';x.save();x.shadowColor='rgba(200,255,46,.8)';x.shadowBlur=40;x.font='64px AB';x.fillStyle='#c8ff2e';x.fillText('$0',px+pw-44,y+14);x.restore();
- x.textAlign='center';x.fillStyle='#fff';x.font='800 30px IN';x.fillText('check yours:',W/2,H-95);x.font='36px AB';x.fillStyle='#c8ff2e';x.fillText(location.host+location.pathname.replace(/index\.html$/,''),W/2,H-48);
+ if(bill.length>8){x.textAlign='left';x.font='500 26px IN';x.fillStyle='rgba(255,255,255,.5)';x.fillText('+ '+(bill.length-8)+' more',px+44,y);y+=lh}
+ hl(y-24);y+=40;x.textAlign='left';x.font='800 26px IN';x.fillStyle='rgba(255,255,255,.55)';x.fillText('PAID VERSIONS',px+44,y);x.textAlign='right';x.font='64px AB';x.fillStyle='#ff5a4d';x.fillText(fmt(kept),px+pw-44,y+14);
+ y+=92;x.textAlign='left';x.font='800 26px IN';x.fillStyle='rgba(255,255,255,.55)';x.fillText('FREE VERSIONS',px+44,y);x.textAlign='right';x.save();x.shadowColor='rgba(200,255,46,.8)';x.shadowBlur=40;x.font='64px AB';x.fillStyle='#c8ff2e';x.fillText('$0',px+pw-44,y+14);x.restore();
+ {const a1='I could save ',a2=fmt(kept)+'/yr',a3=' on AI.';x.font='58px AB';const w1=x.measureText(a1).width,w2=x.measureText(a2).width,w3=x.measureText(a3).width;let sx0=W/2-(w1+w2+w3)/2;x.textAlign='left';x.fillStyle='#fff';x.fillText(a1,sx0,py-70);x.fillStyle='#c8ff2e';x.fillText(a2,sx0+w1,py-70);x.fillStyle='#fff';x.fillText(a3,sx0+w1+w2,py-70);x.textAlign='center'}
+ x.fillStyle='rgba(255,255,255,.7)';x.font='800 30px IN';x.fillText(`${bill.length} subscriptions. ${bill.length} free alternatives. How much are you paying?`,W/2,H-105);x.font='36px AB';x.fillStyle='#c8ff2e';x.fillText(location.host+location.pathname.replace(/index\.html$/,''),W/2,H-48);
  const url=c.toDataURL('image/png');
  if(navigator.canShare&&matchMedia('(pointer:coarse)').matches){try{const b=await (await fetch(url)).blob();const f=new File([b],'my-ai-bill.png',{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){}}
  const a=document.createElement('a');a.download='my-ai-bill.png';a.href=url;a.click()};
