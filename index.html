@@ -231,7 +231,7 @@ function rs(){sc.width=innerWidth*devicePixelRatio;sc.height=innerHeight*deviceP
 rs();addEventListener('resize',rs);
 (function loop(t){sx.clearRect(0,0,sc.width,sc.height);for(const s of S){sx.fillStyle=`rgba(255,255,255,${.3+.3*Math.sin(t/900+s.t)})`;sx.beginPath();sx.arc(s.x*sc.width,s.y*sc.height,s.r*devicePixelRatio,0,7);sx.fill()}requestAnimationFrame(loop)})(0);
 /* counter */
-let shown=0,anim;function count(to,ms=600){const from=shown,t0=performance.now();cancelAnimationFrame(anim);const st=n=>{const k=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-k,3),v=from+(to-from)*e;$('tot').textContent=fmt(v);if(k<1)anim=requestAnimationFrame(st);else shown=to};anim=requestAnimationFrame(st)}
+let shown=0,anim;function count(to,ms=600){const from=shown,t0=performance.now();cancelAnimationFrame(anim);const st=n=>{const k=Math.max(0,Math.min(1,(n-t0)/ms)),e=1-Math.pow(1-k,3),v=Math.max(0,from+(to-from)*e);shown=v;$('tot').textContent=fmt(v);if(k<1)anim=requestAnimationFrame(st);else shown=to};anim=requestAnimationFrame(st)}
 const total=()=>bill.reduce((s,id)=>s+yr(by[id]),0);
 /* bill */
 let loading=false;function add(id){if(bill.includes(id))return;if(replaced)reset(true);if(!loading)label='YOUR AI BILL';bill.push(id);drawBill(id);count(total());syncAdd()}
